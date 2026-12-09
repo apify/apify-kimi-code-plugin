@@ -47,7 +47,7 @@ Initial request: $ARGUMENTS
 4. If not logged in:
    - Authenticate using OAuth (opens browser): `apify login`
    - If browser isn't available, ensure `APIFY_TOKEN` env var is exported (the CLI reads it automatically)
-   - If user doesn't have a token, generate one at https://console.apify.com/settings/integrations
+   - If user doesn't have a token, create an API token in [Apify Console](https://console.apify.com/settings/integrations?createApiToken=true&for=Apify%20agent%20plugin&utm_source=kimi-code&utm_medium=integrations) and copy it right after creating it - it is shown only once
 
 ---
 
