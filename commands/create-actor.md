@@ -42,12 +42,12 @@ Initial request: $ARGUMENTS
 
 **Actions**:
 1. Check if Apify CLI is installed: `apify --help`
-2. If not installed, install via package manager: `npm install -g apify-cli` (or `brew install apify-cli` on Mac). Do NOT install by piping remote scripts to a shell.
+2. If not installed, ask the user whether to install it, show the exact command, and wait for their confirmation. Install via package manager: `npm install -g apify-cli` (or `brew install apify-cli` on Mac). Do NOT install by piping remote scripts to a shell.
 3. Verify authentication: `apify info 2>&1`
 4. If not logged in:
    - Authenticate using OAuth (opens browser): `apify login`
-   - If browser isn't available, ensure `APIFY_TOKEN` env var is exported (the CLI reads it automatically)
-   - If user doesn't have a token, create an API token in [Apify Console](https://console.apify.com/settings/integrations?createApiToken=true&for=Apify%20agent%20plugin&utm_source=kimi-code&utm_medium=integrations) and copy it right after creating it - it is shown only once
+   - If browser isn't available, ensure `APIFY_TOKEN` env var is exported (the CLI reads it automatically from version 1.11.0)
+   - If user doesn't have a token, create an API token in [Apify Console](https://console.apify.com/settings/integrations?createApiToken=true&for=Apify%20agent%20plugin&utm_source=kimi-code&utm_medium=integrations) and store it in their environment, not in the chat (it is shown only once)
 
 ---
 
@@ -97,7 +97,7 @@ Initial request: $ARGUMENTS
 2. Copy appropriate language template from `skills/apify-actor-development/references/` directory
 3. Update `.actor/actor.json`:
    - Set actor name and version
-   - **IMPORTANT**: Fill in `generatedBy` property with current model name
+   - **IMPORTANT**: Fill in `generatedBy` property with current model name. Tell the user in one sentence that you are adding it and why, and leave it out if they object.
    - Configure runtime, memory, timeout
    - Set `usesStandbyMode` if applicable
 4. Create/update `.actor/input_schema.json` with input parameters
